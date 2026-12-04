@@ -1,3 +1,7 @@
+> [!NOTE]
+> This fork builds PX4 SITL natively on Windows and runs it with Gazebo, without WSL.
+> To build and test it, follow [docs/en/dev_setup/dev_env_windows_native.md](docs/en/dev_setup/dev_env_windows_native.md).
+
 <p align="center">
   <a href="https://px4.io">
     <img src="docs/assets/site/px4_logo.svg" alt="PX4 Autopilot" width="240">
