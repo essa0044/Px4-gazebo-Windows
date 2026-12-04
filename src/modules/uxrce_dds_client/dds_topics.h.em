@@ -125,7 +125,13 @@ void SendTopicsSubs::reset() {
 	num_payload_sent = 0;
 	for (unsigned idx = 0; idx < sizeof(send_subscriptions)/sizeof(send_subscriptions[0]); ++idx) {
 		send_subscriptions[idx].data_writer = uxr_object_id(0, UXR_INVALID_ID);
-		orb_unsubscribe(fds[idx].fd);
+
+		// Only the entries that init() subscribed hold a handle: the fd of the others is 0, which is the
+		// valid handle of another subscriber (when the session setup failed before init(), for example)
+		if (fds[idx].events != 0) {
+			orb_unsubscribe(fds[idx].fd);
+		}
+
 		fds[idx].fd = ORB_SUB_INVALID;
 		fds[idx].events = 0;  // force re-subscribe on reconnect (init() skips when events != 0)
 	}
